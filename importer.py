@@ -62,9 +62,19 @@ def nettoyer_etablissements(etablissements):
     etablissements["nom_commune"] = etablissements["nom_commune"].str.replace(
         "Ecully", "Écully"
     )
-    etablissements["nom_commune"] = etablissements["nom_commune"].str.replace("  ", " ")
+
+    etablissements["nom_commune"] = (
+        etablissements["nom_commune"].str.replace(r"\s+", " ", regex=True).str.strip()
+    )
+
     # print(etablissements["appartenance_education_prioritaire"].value_counts())
     # print(etablissements["statut_public_prive"].value_counts())
     # print(etablissements["type_etablissement"].value_counts())
     # print(etablissements["nom_commune"].value_counts())
+    # print(
+    #     etablissements["nom_commune"]
+    #     .str.contains(r"\s{2,}", regex=True, na=False)
+    #     .sum()
+    # )
+
     return etablissements
