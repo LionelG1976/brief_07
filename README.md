@@ -7,10 +7,10 @@ Les données sont à copier dans le dossier `/data`.
 `data/annuaire-rhone.csv` contient les données des établissements ouverts du Rhône.
 
 `data/ips-colleges-rhone.csv` contient les données IPS pour les collèges du Rhone, source (DEPP, data.education.gouv.fr), licence (Licence Ouverte 2.0).
-Une ligne représente les données IPS pour un collège du Rhone
+Une ligne représente les données IPS pour un collège du Rhône
 
 `data/ips-lycees-rhone.csv` contient les données IPS pour les lycées du Rhone,source (DEPP, data.education.gouv.fr), licence (Licence Ouverte 2.0).
-Une ligne représente les données IPS pour un lycée du Rhone
+Une ligne représente les données IPS pour un lycée du Rhône
 
 # Les tables
 | Table | Une ligne | Colonnes | Résultat attendu |
