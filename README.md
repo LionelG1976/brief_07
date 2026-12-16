@@ -12,6 +12,11 @@ Une ligne représente les données IPS pour un collège du Rhone
 data/ips-lycees-rhone.csv contient les données IPS pour les lycées du Rhone,source (DEPP, data.education.gouv.fr), licence (Licence Ouverte 2.0).
 Une ligne représente les données IPS pour un lycée du Rhone
 
+# Les tables
+| Table | Une ligne | Colonnes | Résultat attendu |
+| :--- | :--- | :--- | :--- |
+| etablissements_prioritaires | un établissement REP ou REP+ | uai et label ("REP" ou "REP+") | 238 lignes |
+
 # Installer
 Avec uv :
 uv venv
