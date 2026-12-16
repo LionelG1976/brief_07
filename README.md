@@ -23,3 +23,9 @@ uv venv
 uv pip install -r .\requirements.txt
 
 # Les résultats
+
+
+
+# Passation
+
+- 16/12/20206 passation repo Nathalie
