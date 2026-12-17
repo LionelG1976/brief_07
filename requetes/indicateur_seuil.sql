@@ -1,7 +1,7 @@
 -- Responsable : Louis
 -- Objectif : Calcul du seuil d'IPS sous lequel un collège est susceptible de devenir un collège REP/REP+
 -- Tables : etablissements (une ligne par UAI)
--- Colonnes : nom_etablissement, nom_commune, ips
+-- Colonnes : ips
 
 SELECT max(ips) * 1.05 as seuil
 FROM etablissements e

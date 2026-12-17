@@ -1,5 +1,12 @@
 # Projet
-L'objectif est de définir la liste des collèges du Rhône qui ont un IPS aussi bas que ceux classés en réseau l'éducation prioritaire, mais qui n'en font pas partie.
+A la demande d'un inspecteur académique du Rhône, cette analyse vise à répondre à la quesetion suivante : <br/> **Quels collèges du Rhône ont un IPS aussi bas que ceux de l'éducation prioritaire, sans en faire partie ?**
+
+L'analyse porte sur les collèges du Rhônes pour la rentrée scolaire **2024-2025**.
+L'objectif est d'identifier les établissements, hors éducation prioritaire, dont l'IPS est proche des collèges REP et REP+.<br>
+
+Pour cela, un seuil d’IPS est défini à partir de l’IPS maximal observé parmi les collèges REP et REP+, auquel est appliquée une marge de tolérance de **5 %**.
+<br/><br/>
+Tout collège hors zone prioritaire dont l’IPS se situe sous ce seuil sera retenu.
 
 # Les données
 Les données sont à copier dans le dossier `/data`.
@@ -21,17 +28,52 @@ Une ligne représente les données IPS pour un lycée du Rhône
 | `etablissements_prioritaires` | un établissement REP ou REP+ | `uai`, `label` ("REP" ou "REP+") | 238 lignes |
 
 # Installer
-
+Avec uv :
 ```powershell
 uv venv
 uv pip install -r requirements.txt
+```
+# Lancer
+Avec uv :
+
+```powershell
 uv run python main.py
 ```
 
 # Les résultats
 
+| Collèges sous le seuil d'IPS   | Commune                  |   IPS |
+|:-------------------------------|:-------------------------|------:|
+| Collège Maryse Bastié          | Décines-Charpieu         |  97   |
+| Collège Claude Bernard         | Villefranche-sur-Saône   |  96.6 |
+| Collège Émile Zola             | Belleville-en-Beaujolais |  96.2 |
+| Collège Maurice Utrillo        | Limas                    |  94.7 |
+| Collège Louis Jouvet           | Villeurbanne             |  94.5 |
+| Collège Sainte-Marie           | Cours                    |  94.3 |
+| Collège les Battières          | Lyon                     |  93.3 |
+| Collège Jean Macé              | Villeurbanne             |  93.3 |
+| Collège Laurent Mourguet       | Écully                   |  93.3 |
+| Collège Simone Veil            | Saint-Priest             |  92.1 |
+| Collège La Platière            | Thizy-les-Bourgs         |  90.5 |
+| Collège Gérard Philipe         | Saint-Priest             |  90.3 |
+| Collège Boris Vian             | Saint-Priest             |  89.2 |
+| Collège Frédéric Mistral       | Feyzin                   |  89   |
+| Collège Paul Vallon            | Givors                   |  79.6 |
+
+
+INDICATEURS IPS DES COLLEGES
+
+| Appartenance EP            |   Nb collèges |   IPS moyen |   IPS max |   IPS min |
+|:---------------------------|--------------:|------------:|----------:|----------:|
+| REP                        |            17 |        83.9 |      92.6 |      77.8 |
+| REP+                       |            16 |        76.3 |      85.2 |      69.1 |
+| hors éducation prioritaire |            83 |       109.8 |     147.6 |      79.6 |
+
+Part des collèges publics hors éducation prioritaire sous l'IPS national: **43.4** %
 
 
 # Passation
-
-- 16/12/20206 passation repo Nathalie
+- 15/12/2026 creation  repo Lionel
+- 16/12/2026 passation repo Nathalie
+- 17/12/2026 passation repo Louis
+- 18/12/2026 passation repo Lionel
