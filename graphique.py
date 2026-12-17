@@ -7,16 +7,14 @@ import pandas as pd
 
 def generer_moustache_par_zone():
     con = sqlite3.connect("etablissements.db")
+    with open("requetes/colleges_avec_ips_par_cat.sql", "r", encoding="utf-8") as f:
+        requete = f.read()
 
     resultat = pd.read_sql(
-        """
-        SELECT ips, appartenance_education_prioritaire 
-        FROM etablissements e
-        JOIN ips_colleges ic ON e.uai = ic.uai
-        WHERE ips IS NOT NULL
-        """,
+        requete,
         con,
     )
+
     con.close()
 
     # 1. Séparer les données d'IPS en 3 listes distinctes

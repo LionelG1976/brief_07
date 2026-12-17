@@ -57,7 +57,7 @@ Seuil IPS retenu : 97.23
 
 # Les résultats
 
-Seuil IPS retenu : 97.23
+Seuil IPS retenu (IPS MAX REP + 5%) : 97.23
 
 | Collèges sous le seuil d'IPS   | Commune                  |   IPS |
 |:-------------------------------|:-------------------------|------:|
