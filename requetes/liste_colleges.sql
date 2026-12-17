@@ -5,11 +5,13 @@
 -- Tables : etablissements (une ligne par UAI)
 -- Colonnes : nom_etablissement, nom_commune, ips
 
-SELECT nom_etablissement, nom_commune, ips
+SELECT count(*)--nom_etablissement, nom_commune, ips
 FROM etablissements e
 JOIN ips_colleges ic on e.uai = ic.uai
 WHERE e.type_etablissement = "Collège"
 AND e.appartenance_education_prioritaire = "hors éducation prioritaire"
+AND ips <= (SELECT max(ips) * 1.05 as seuil
+FROM etablissements e
+JOIN ips_colleges ic on e.uai = ic.uai
+WHERE e.appartenance_education_prioritaire = "REP" or e.appartenance_education_prioritaire = "REP+")
 ORDER BY ips DESC
-
-
