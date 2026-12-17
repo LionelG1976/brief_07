@@ -2,6 +2,7 @@ import sqlite3
 
 import pandas as pd
 
+import graphique
 from importer import importer
 
 BASE = "etablissements.db"
@@ -22,7 +23,7 @@ def main():
 
     # Indicateur : seuil IPS
     seuil_ips = calculer_seuil(con)
-
+    print("Seuil IPS retenu :", seuil_ips)
     # Indicateur : collèges hors éducation prioritaire sous le seuil de l'entretien
     colleges_sous_seuil = liste_colleges_sous_seuil(seuil_ips, con)
 
@@ -36,6 +37,13 @@ def main():
 
     # Indicateur : part des collèges publics hors éducation prioritaire sous l'IPS national
     afficher_part(con)
+
+    # borne haute des valeurs extreme
+    # ips max = 3
+    # ecart type
+
+    graphique.generer_moustache_par_zone()
+    graphique.generer_histogramme_par_zone()
 
     con.close()
 
@@ -61,7 +69,7 @@ def afficher_part(con):
     resultat = con.execute("SELECT part FROM part_colleges").fetchone()[0]
 
     print(
-        "\nPart des collèges publics hors éducation prioritaire sous l'IPS national:\n",
+        "\nPart des collèges publics hors éducation prioritaire sous l'IPS national :",
         resultat,
         "%",
     )

@@ -5,10 +5,10 @@
 -- Tables : etablissements (une ligne par UAI)
 -- Colonnes : nom_etablissement, nom_commune, ips
 
-SELECT nom_etablissement, nom_commune, ips
+SELECT e.nom_etablissement, e.nom_commune, ic.ips
 FROM etablissements e
 JOIN ips_colleges ic on e.uai = ic.uai
 WHERE e.type_etablissement = "Collège"
-AND e.appartenance_education_prioritaire = "hors éducation prioritaire"
-AND ips <= :seuil
-ORDER BY ips DESC
+    AND e.appartenance_education_prioritaire = "hors éducation prioritaire"
+    AND ic.ips < :seuil
+ORDER BY ips
