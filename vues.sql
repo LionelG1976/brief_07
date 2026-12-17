@@ -2,6 +2,7 @@ DROP VIEW IF EXISTS ips_sous_national;
 DROP VIEW IF EXISTS colleges_hors_rep;
 DROP VIEW IF EXISTS part_colleges;
 DROP VIEW IF EXISTS indicateurs_ips;
+DROP VIEW IF EXISTS seuil_borne_haute; 
 
 CREATE VIEW ips_sous_national AS
 SELECT COUNT(*) AS nb_colleges_sous_ips_nat
@@ -35,4 +36,13 @@ SELECT appartenance_education_prioritaire,
 FROM ips_colleges
 JOIN etablissements ON ips_colleges.uai = etablissements.uai
 WHERE secteur = "public"
-GROUP BY appartenance_education_prioritaire
+GROUP BY appartenance_education_prioritaire; 
+
+-- Règle métier : je veux définir un nouveau seuil, selon l'écart type 
+-- Pourquoi une vue : pour stocker et avoir un résultat à jour 
+CREATE VIEW seuil_borne_haute AS
+SELECT c.ips
+FROM ips_colleges c
+JOIN etablissements e ON c.uai = e.uai
+WHERE c.secteur = 'public'
+  AND e.appartenance_education_prioritaire IN ('REP', 'REP+')

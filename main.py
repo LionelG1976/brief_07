@@ -23,26 +23,39 @@ def main():
 
     # Indicateur : seuil IPS
     seuil_ips = calculer_seuil(con)
-    print("Seuil IPS retenu :", seuil_ips)
-    # Indicateur : collèges hors éducation prioritaire sous le seuil de l'entretien
-    colleges_sous_seuil = liste_colleges_sous_seuil(seuil_ips, con)
+    print("SEUIL AVEC MARGE DE 5% :", seuil_ips)
 
-    df = pd.DataFrame(
-        colleges_sous_seuil, columns=["Collèges sous le seuil d'IPS", "Commune", "IPS"]
-    )
-    print("\n", df.to_markdown(index=False), "\n")
+    # Indicateur : seuil IPS selon borne haute
+    haute = round(afficher_seuil_borne_haute(con), 2)
+    print("SEUIL SELON BORNE HAUTE :", round(haute, 2))
+
+    # Indicateur : collèges hors éducation prioritaire sous le seuil de l'entretien
+
+    liste_seuils = {
+        "Seuil IPS avec marge 5%": seuil_ips,
+        "Seuil IPS borne haute": haute,
+    }
+
+    for methode, seuil in liste_seuils.items():
+        colleges_sous_seuil = liste_colleges_sous_seuil(seuil, con)
+
+        df = pd.DataFrame(
+            colleges_sous_seuil,
+            columns=["Collèges sous le seuil d'IPS", "Commune", "IPS"],
+        )
+        print("\n", methode, seuil, "\n")
+        print("\n", df.to_markdown(index=False), "\n")
 
     # IPS moyen des collèges publics selon l'éducation prioritaire
     afficher_indicateurs(con)
 
     # Indicateur : part des collèges publics hors éducation prioritaire sous l'IPS national
     afficher_part(con)
-
     # borne haute des valeurs extreme
     # ips max = 3
     # ecart type
 
-    graphique.generer_moustache_par_zone(seuil_ips)
+    graphique.generer_moustache_par_zone(liste_seuils)
     graphique.generer_histogramme_par_zone()
 
     con.close()
@@ -89,6 +102,19 @@ def afficher_indicateurs(con):
 
     print("\nINDICATEURS IPS DES COLLEGES\n")
     print(df.to_markdown(index=False))
+
+
+def afficher_seuil_borne_haute(con):
+    """Affiche le seuil choisi en fonction de la borne haute"""
+    df = pd.read_sql_query("SELECT * FROM seuil_borne_haute", con)
+
+    # Calcul de la borne haute
+    q1 = df["ips"].quantile(0.25)
+    q3 = df["ips"].quantile(0.75)
+    ecart_iq = q3 - q1
+    haute = float(q3 + 1.5 * ecart_iq)
+
+    return haute
 
 
 if __name__ == "__main__":

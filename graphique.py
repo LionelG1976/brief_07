@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 
-def generer_moustache_par_zone(seuil=0):
+def generer_moustache_par_zone(liste_seuils):
     con = sqlite3.connect("etablissements.db")
     with open("requetes/colleges_avec_ips_par_cat.sql", "r", encoding="utf-8") as f:
         requete = f.read()
@@ -60,20 +60,22 @@ def generer_moustache_par_zone(seuil=0):
     ax.set_ylabel("Indice de Position Sociale (IPS)")
     ax.grid(axis="y", linestyle="--", alpha=0.6)
 
-    if seuil != 0:
-        ax.axhline(
-            seuil,
-            color="red",
-            linestyle="--",
-            linewidth=1.5,
-            label=f"Seuil ({seuil})",
-        )
-        ax.legend()
+    couleurs = ["orange", "purple", "red", "blue", "green"]
+    if len(liste_seuils) > 0:
+        for i, (libelle, valeur) in enumerate(liste_seuils.items()):
+            ax.axhline(
+                valeur,
+                color=couleurs[i % len(couleurs)],
+                linestyle="--",
+                linewidth=1.5,
+                label=f"Seuil ({libelle})",
+            )
+            ax.legend()
 
     # 3. Sauvegarder AVANT d'afficher
     plt.tight_layout()
     plt.savefig("figures/graphique_moustache.png", dpi=150)
-    # plt.show()
+    plt.show()
 
 
 def generer_histogramme_par_zone():
