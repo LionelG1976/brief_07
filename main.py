@@ -42,7 +42,7 @@ def main():
     # ips max = 3
     # ecart type
 
-    graphique.generer_moustache_par_zone()
+    graphique.generer_moustache_par_zone(seuil_ips)
     graphique.generer_histogramme_par_zone()
 
     con.close()
