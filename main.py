@@ -55,9 +55,8 @@ def main():
     # ips max = 3
     # ecart type
 
-    graphique.generer_moustache_par_zone(liste_seuils)
-    graphique.generer_histogramme_par_zone()
-
+    graphique.generer_moustache_par_zone(liste_seuils, con)
+    graphique.generer_histogramme_ips(liste_seuils, con=con)
     con.close()
 
 
