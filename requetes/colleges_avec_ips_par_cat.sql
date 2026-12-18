@@ -7,3 +7,4 @@ SELECT ips, appartenance_education_prioritaire
 FROM etablissements e
 JOIN ips_colleges ic ON e.uai = ic.uai
 WHERE ips IS NOT NULL
+AND e.statut = "public"

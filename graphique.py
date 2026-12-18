@@ -53,7 +53,9 @@ def generer_moustache_par_zone(liste_seuils, con):
             zorder=3,
         )
 
-    ax.set_title("Distribution de l'IPS des collèges selon l'éducation prioritaire")
+    ax.set_title(
+        "Distribution de l'IPS des collèges publics selon l'éducation prioritaire"
+    )
     ax.set_xlabel("Zone d'éducation")
     ax.set_ylabel("Indice de Position Sociale (IPS)")
     ax.grid(axis="y", linestyle="--", alpha=0.6)
