@@ -58,7 +58,7 @@ def generer_moustache_par_zone(liste_seuils, con):
     ax.set_ylabel("Indice de Position Sociale (IPS)")
     ax.grid(axis="y", linestyle="--", alpha=0.6)
 
-    couleurs = ["orange", "purple", "red", "blue", "green"]
+    couleurs = ["#8e44ad", "#27ae60", "#2c3e50", "#c0392b"]
     if len(liste_seuils) > 0:
         for i, (libelle, valeur) in enumerate(liste_seuils.items()):
             ax.axhline(
