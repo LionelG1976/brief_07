@@ -23,7 +23,7 @@ def main():
 
     # Indicateur : seuil IPS
     seuil_ips = calculer_seuil(con)
-    print("SEUIL AVEC MARGE DE 5% :", seuil_ips)
+    print("SEUIL IPS MAX REP +5% :", seuil_ips)
 
     # Indicateur : seuil IPS selon borne haute
     haute = round(afficher_seuil_borne_haute(con), 2)
@@ -32,7 +32,7 @@ def main():
     # Indicateur : collèges hors éducation prioritaire sous le seuil de l'entretien
 
     liste_seuils = {
-        "Seuil IPS avec marge 5%": seuil_ips,
+        "Seuil IPS max REP/ +5%": seuil_ips,
         "Seuil IPS borne haute": haute,
     }
 
@@ -99,7 +99,7 @@ def afficher_indicateurs(con):
     ]
     df = pd.DataFrame(indicateurs, columns=en_tetes)
 
-    print("\nINDICATEURS IPS DES COLLEGES\n")
+    print("\nINDICATEURS IPS DES COLLEGES DE LA RÉGION RHONE\n")
     print(df.to_markdown(index=False))
 
 
