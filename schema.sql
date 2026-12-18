@@ -9,6 +9,7 @@ CREATE TABLE etablissements (
     nom_etablissement TEXT,
     type_etablissement TEXT,
     statut_public_prive TEXT,
+    statut TEXT,
     code_commune TEXT,
     nom_commune TEXT,
     appartenance_education_prioritaire TEXT,

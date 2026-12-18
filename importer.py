@@ -67,6 +67,8 @@ def nettoyer_etablissements(etablissements):
         etablissements["nom_commune"].str.replace(r"\s+", " ", regex=True).str.strip()
     )
 
+    etablissements["statut"] = etablissements["statut_public_prive"]
+
     # print(etablissements["appartenance_education_prioritaire"].value_counts())
     # print(etablissements["statut_public_prive"].value_counts())
     # print(etablissements["type_etablissement"].value_counts())
