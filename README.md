@@ -21,7 +21,7 @@ Une ligne représente les données IPS pour un lycée du Rhône
 # Les tables
 | Table | Une ligne | Colonnes | Résultat attendu |
 | :--- | :--- | :--- | :--- |
-| `etablissements` | un établissement du Rhône (collège ou lycée) | `uai`, `nom_etablissement`, `type_etablissement`, `statut_public_prive`, `code_commune`, `nom_commune`, `appartenance_education_prioritaire`, `date_ouverture` | 1 542 lignes <br> Une seule ligne par UAI, 11 lignes enlevées |
+| `etablissements` | un établissement du Rhône (collège ou lycée) | `uai`, `nom_etablissement`, `type_etablissement`, `statut`,`statut_public_prive`, `code_commune`, `nom_commune`, `appartenance_education_prioritaire`, `date_ouverture` | 1 542 lignes <br> Une seule ligne par UAI, 11 lignes enlevées |
 | `ips_colleges` | les IPS d'un collège | `uai`, `nom_de_l_etablissement`, `secteur`, `ips`, `ecart_type_de_l_ips`, `ips_national` | 173 lignes |
 | `ips_lycees` | les IPS d'un lycée | `uai`, `nom_de_l_etablissement`, `secteur`, `type_de_lycee`, `ips_etab`, `ips_national_legt`, `ips_national_lpo`, `ips_national_lp` | 115 lycées |
 | `etablissements_prioritaires` | un établissement REP ou REP+ | `uai`, `label` ("REP" ou "REP+") | 238 lignes |
